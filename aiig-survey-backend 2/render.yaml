@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: aiig-survey-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: EXPORT_KEY
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: '*'
+    disk:
+      name: survey-data
+      mountPath: /opt/render/project/src/server
+      sizeGB: 1
